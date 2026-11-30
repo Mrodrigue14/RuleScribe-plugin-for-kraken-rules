@@ -3,6 +3,7 @@ package com.kraken.plugin
 import com.intellij.openapi.command.WriteCommandAction
 import com.kraken.plugin.psi.KrakenDeclarations
 import com.kraken.plugin.refactoring.KrakenDeclarationMover
+import com.kraken.plugin.refactoring.KrakenMoveRuleHandler
 
 /**
  * Rule move, end to end.
@@ -11,6 +12,21 @@ import com.kraken.plugin.refactoring.KrakenDeclarationMover
  * file. Both files must also still parse, since the move goes through the document.
  */
 class KrakenRuleMoveTest : KrakenMoveTestCase() {
+
+    /** The platform asks the handler through the three-argument `canMove` before offering F6. */
+    fun testHandlerOffersToMoveARuleButNotAnEntryPointItem() {
+        val a = file(
+            "a.rules",
+            """
+            Rule "Moved" On Policy.state { Assert true }
+            EntryPoint "Validation" { "Moved" }
+            """.trimIndent(),
+        )
+        val handler = KrakenMoveRuleHandler()
+
+        assertTrue(handler.canMove(arrayOf(ruleIn(a, "Moved")), null, null))
+        assertFalse(handler.canMove(arrayOf(ruleRefIn(a, "Moved")), null, null))
+    }
 
     fun testRuleLandsInTheTargetAndLeavesTheSource() {
         val a = file(
