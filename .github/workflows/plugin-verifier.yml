@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       ide_versions:
-        description: "IntelliJ versions to verify (e.g. IC-2024.1.7,IC-2025.1). Empty = default list."
+        description: "IntelliJ versions to verify (e.g. IC-2024.3.7.1,IC-2025.1). Empty = default list."
         required: false
         default: ""
 
@@ -55,16 +55,16 @@ jobs:
           if [ -n "${OVERRIDE:-}" ]; then
             IDE_VERSIONS="$OVERRIDE"
           else
-            BASE="IC-2024.1.7"
+            BASE="IC-2024.3.7.1"
             ALL=$(curl -fsSL "https://jb.gg/intellij-platform-builds-list" \
               | grep -oE 'IC-20[0-9]{2}\.[0-9]+(\.[0-9]+)?' | sort -uV)
-            # Drops majors older than the base (sinceBuild=241), then keeps the latest
+            # Drops majors older than the base (sinceBuild=243), then keeps the latest
             # patch of each, in version order.
             PER_MAJOR=$(printf '%s\n' "$ALL" \
-              | awk -F'[-.]' '$2>2024 || ($2==2024 && $3>=1)' \
+              | awk -F'[-.]' '$2>2024 || ($2==2024 && $3>=3)' \
               | awk -F. '{maj=$1"."$2; last[maj]=$0; ord[maj]=NR} END{for(m in last) print ord[m]"\t"last[m]}' \
               | sort -n | cut -f2)
-            # The base stays explicit: if JetBrains drops 2024.1 from the list, what the
+            # The base stays explicit: if JetBrains drops 2024.3 from the list, what the
             # plugin declares it supports is still verified.
             IDE_VERSIONS=$(printf '%s\n%s\n' "$BASE" "$PER_MAJOR" \
               | awk 'NF && !seen[$0]++' | paste -sd,)
