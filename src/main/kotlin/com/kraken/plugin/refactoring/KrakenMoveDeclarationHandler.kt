@@ -39,7 +39,7 @@ abstract class KrakenMoveDeclarationHandler<T : KrakenReferencedDeclaration>(pri
 
     override fun supportsLanguage(language: Language): Boolean = language == KrakenLanguage
 
-    override fun canMove(elements: Array<out PsiElement>, targetContainer: PsiElement?): Boolean = elements.size == 1 && declarationOf(elements[0]) != null
+    override fun canMove(elements: Array<out PsiElement>, targetContainer: PsiElement?, reference: PsiReference?): Boolean = elements.size == 1 && declarationOf(elements[0]) != null
 
     override fun getActionName(elements: Array<out PsiElement>): String = "$commandName…"
 

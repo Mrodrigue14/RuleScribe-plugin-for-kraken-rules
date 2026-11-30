@@ -6,12 +6,12 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.1.21"
-    id("org.jetbrains.intellij.platform") version "2.19.0"
-    id("org.jetbrains.grammarkit") version "2022.3.2.2"
-    id("org.owasp.dependencycheck") version "12.2.2"
+    id("org.jetbrains.kotlin.jvm") version "2.4.21"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
+    id("org.jetbrains.grammarkit") version "2023.3.0.4"
+    id("org.owasp.dependencycheck") version "13.0.0"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
-    id("org.cyclonedx.bom") version "3.5.1"
+    id("org.cyclonedx.bom") version "3.6.1"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
 }
 
@@ -30,7 +30,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 
     intellijPlatform {
-        intellijIdeaCommunity("2024.1.7")
+        intellijIdeaCommunity("2024.3.7.1")
 
         // Without these, verifyPlugin and signPlugin fail asking for their binaries.
         pluginVerifier()
@@ -44,10 +44,14 @@ dependencies {
 kotlin {
     jvmToolchain(17)
     compilerOptions {
-        // IntelliJ 2024.1, the oldest supported IDE, bundles the Kotlin 1.9 standard library
+        // IntelliJ 2024.3, the oldest supported IDE, bundles the Kotlin 2.0 standard library
         // the plugin runs against, so the code must not use anything newer.
-        apiVersion = KotlinVersion.KOTLIN_1_9
-        languageVersion = KotlinVersion.KOTLIN_1_9
+        apiVersion = KotlinVersion.KOTLIN_2_0
+        languageVersion = KotlinVersion.KOTLIN_2_0
+        // Kotlin 2.4 warns that 2.0 is deprecated, which -PwarningsAsErrors would turn into a
+        // failure. The only way out is raising the minimum IDE to 2025.3; this silences that
+        // warning alone.
+        freeCompilerArgs.add("-Xsuppress-version-warnings")
     }
 }
 
@@ -62,7 +66,7 @@ intellijPlatform {
 
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "241"
+            sinceBuild = "243"
             // No upper bound, so future IDE builds stay compatible.
             untilBuild = provider { null }
         }
@@ -89,8 +93,8 @@ intellijPlatform {
             val requested = (project.findProperty("pluginVerifierIdeVersions") as String?)
                 ?.split(",")?.map(String::trim)?.filter(String::isNotEmpty)
                 .orEmpty()
-                .ifEmpty { listOf("IC-2024.1.7") }
-            // `IC-2024.1.7`: type first, as in the JetBrains list the workflow reads.
+                .ifEmpty { listOf("IC-2024.3.7.1") }
+            // `IC-2024.3.7.1`: type first, as in the JetBrains list the workflow reads.
             requested.forEach { notation ->
                 val (type, ideVersion) = notation.split("-", limit = 2)
                 create(IntelliJPlatformType.fromCode(type), ideVersion)
