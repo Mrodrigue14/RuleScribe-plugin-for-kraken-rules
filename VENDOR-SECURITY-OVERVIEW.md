@@ -46,7 +46,7 @@ exact commands.*
 | **Build integrity (SLSA)** | Signed build-provenance attestation binds each artifact to its commit, workflow and runner | `gh attestation verify` |
 | **Artifact authenticity** | Cryptographic plugin signature, re-verified against the publisher certificate before publishing; certificate published with each release | `marketplace-zip-signer verify` |
 | **Transparency (SBOM)** | Attested CycloneDX SBOM per release, scoped to the shipped artifact | Release assets |
-| **Binary compatibility** | IntelliJ Plugin Verifier across IDE versions | Verified 2024.1 → 2026.2 |
+| **Binary compatibility** | IntelliJ Plugin Verifier across IDE versions | Verified 2024.3 → 2026.2 |
 | **Vulnerability disclosure** | Private reporting via GitHub Security Advisories; acknowledgement within 7 days | [SECURITY.md](SECURITY.md) |
 
 *Framework alignment: the above maps to NIST SSDF practices (PW.4, PW.7, PW.8,

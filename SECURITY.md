@@ -207,8 +207,9 @@ compiler: build-time dependencies that are never distributed, and listing them
 would contradict the zero-dependency result above rather than inform you.
 
 Every upload is additionally re-verified server-side by JetBrains on the
-Marketplace; recent releases are verified **Compatible with IntelliJ IDEA
-2024.1 through 2026.2** (Plugin Verifier plus a real IDE run, no issues).
+Marketplace. The plugin requires IntelliJ IDEA 2024.3 or later, and releases
+are verified **Compatible up to 2026.2** (Plugin Verifier plus a real IDE run,
+no issues).
 
 ### What this does not claim
 
