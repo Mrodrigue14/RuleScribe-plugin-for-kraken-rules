@@ -28,6 +28,37 @@
     ]]></description>
 
     <change-notes><![CDATA[
+        <b>1.1.0</b>
+        <ul>
+            <li>Requires IntelliJ IDEA 2024.3 or later. The plugin is now built
+            with Kotlin 2.4, which cannot target the Kotlin runtime that 2024.1
+            and 2024.2 bundle, and it no longer calls the deprecated
+            <code>MoveHandlerDelegate.canMove</code> signature. IntelliJ 2024.1
+            and 2024.2 keep getting 1.0.0 from the Marketplace.</li>
+            <li>Field completion follows the whole chain.
+            <code>On Policy.vehicle.</code> offers the fields of the type of
+            <code>vehicle</code>, where it used to offer nothing, and
+            <code>When Policy.</code> no longer lists every field twice. Inside
+            <code>coll[...]</code>, completion offers the filtered element's
+            fields.</li>
+            <li>Duplicate rules are compared by name and dimension values, as
+            the engine does. <code>@ServerSideOnly</code> no longer hides a
+            duplicate, and two rules with the same <code>@Dimension</code> are
+            reported, including a dimension set on an enclosing
+            <code>Rules</code> block.</li>
+            <li>A function call resolves in the engine's order everywhere: a
+            visible <code>Function</code> shadows a native function with the
+            same name and arity. Colouring, type inference and argument checks
+            now agree with quick documentation.</li>
+            <li>Smaller fixes. Fields inherited through <code>Is</code> chains
+            deeper than four levels resolve. A comment inside a context, field
+            or child declaration is no longer read as a name. The type mismatch
+            check no longer compares <code>n</code> with <code>code</code> in
+            <code>"ID" + n = code</code>.</li>
+            <li>Usage counts, the gutter icon and the unused rule inspection
+            read an index instead of walking every file. Searching the usages
+            of 50 rules in a 500-file project went from 240 ms to 3 ms.</li>
+        </ul>
         <b>1.0.0</b>
         <ul>
             <li>No new feature. 1.0.0 says the plugin is done being proven,
