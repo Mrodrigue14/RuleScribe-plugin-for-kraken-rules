@@ -250,8 +250,8 @@ Every change is checked automatically in CI:
 The build/release pipeline is hardened (least-privilege workflows, no
 `pull_request_target`, no untrusted code run with secrets, isolated publish
 token, tag-gated releases with tests + verification before publish). Every
-Marketplace upload is re-verified server-side by JetBrains — recent releases
-are verified compatible with **IntelliJ IDEA 2024.1 through 2026.2**.
+Marketplace upload is re-verified server-side by JetBrains. The plugin requires
+**IntelliJ IDEA 2024.3** or later and is verified compatible up to 2026.2.
 
 Full details and vulnerability reporting: **[SECURITY.md](SECURITY.md)**.
 
