@@ -145,6 +145,9 @@ kover {
 dependencyCheck {
     failBuildOnCVSS = 7.0f
     formats = listOf("HTML", "JUNIT")
+    // 13.0 moved the default to build/reports/dependency-check; the release workflow
+    // attaches build/reports/dependency-check-report.html, so pin the old location.
+    outputDirectory = layout.buildDirectory.dir("reports")
     scanConfigurations = listOf("runtimeClasspath")
 
     // OWASP "single updater + readers": one job updates the NVD database and archives it;
