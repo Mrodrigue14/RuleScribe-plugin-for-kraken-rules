@@ -6,7 +6,7 @@ version: "1.0"
 #
 # Pinned version, not `:latest`: a JDK 25 appearing in the image broke this
 # analysis once, and a floating tag would bring that risk back.
-linter: jetbrains/qodana-jvm-community:2026.2
+linter: jetbrains/qodana-jvm-community:2026.3
 
 profile:
   name: qodana.recommended
