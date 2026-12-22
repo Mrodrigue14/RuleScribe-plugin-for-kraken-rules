@@ -6,10 +6,10 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.4.21"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
     id("org.jetbrains.intellij.platform") version "2.20.1"
     id("org.jetbrains.grammarkit") version "2023.3.0.4"
-    id("org.owasp.dependencycheck") version "13.0.0"
+    id("org.owasp.dependencycheck") version "13.1.0"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("org.cyclonedx.bom") version "3.6.1"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
